@@ -52,7 +52,7 @@ impl From<Network> for NetworkKind {
         use Network::*;
 
         match n {
-            Bitcoin => NetworkKind::Main,
+            Bitcoin | Mobick | LaptopMining => NetworkKind::Main,
             Testnet | Testnet4 | Signet | Regtest => NetworkKind::Test,
         }
     }
@@ -85,6 +85,10 @@ pub enum Network {
     Signet,
     /// Bitcoin's regtest network.
     Regtest,
+    /// BitMobick mainnet.
+    Mobick,
+    /// LaptopMining mainnet.
+    LaptopMining,
 }
 
 impl Network {
@@ -132,6 +136,8 @@ impl Network {
             Network::Testnet4 => "testnet4",
             Network::Signet => "signet",
             Network::Regtest => "regtest",
+            Network::Mobick => "mobick",
+            Network::LaptopMining => "laptopmining",
         }
     }
 
@@ -153,6 +159,8 @@ impl Network {
             "testnet4" => Testnet4,
             "signet" => Signet,
             "regtest" => Regtest,
+            "mobick" => Mobick,
+            "laptopmining" => LaptopMining,
             _ => return Err(ParseNetworkError(core_arg.to_owned())),
         };
         Ok(network)
@@ -193,6 +201,8 @@ impl Network {
             Network::Testnet4 => &Params::TESTNET4,
             Network::Signet => &Params::SIGNET,
             Network::Regtest => &Params::REGTEST,
+            Network::Mobick => &Params::MOBICK,
+            Network::LaptopMining => &Params::LAPTOPMINING,
         }
     }
 
@@ -205,6 +215,8 @@ impl Network {
             Network::Testnet4 => "testnet4",
             Network::Signet => "signet",
             Network::Regtest => "regtest",
+            Network::Mobick => "mobick",
+            Network::LaptopMining => "laptopmining",
         }
     }
 }
@@ -281,6 +293,8 @@ impl FromStr for Network {
             "testnet4" => Ok(Network::Testnet4),
             "signet" => Ok(Network::Signet),
             "regtest" => Ok(Network::Regtest),
+            "mobick" => Ok(Network::Mobick),
+            "laptopmining" => Ok(Network::LaptopMining),
             _ => Err(ParseNetworkError(s.to_owned())),
         }
     }
@@ -319,6 +333,8 @@ impl TryFrom<ChainHash> for Network {
             ChainHash::TESTNET4 => Ok(Network::Testnet4),
             ChainHash::SIGNET => Ok(Network::Signet),
             ChainHash::REGTEST => Ok(Network::Regtest),
+            ChainHash::MOBICK => Ok(Network::Mobick),
+            ChainHash::LAPTOPMINING => Ok(Network::LaptopMining),
             _ => Err(UnknownChainHashError(chain_hash)),
         }
     }

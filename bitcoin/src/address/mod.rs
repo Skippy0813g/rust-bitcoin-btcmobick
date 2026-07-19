@@ -206,7 +206,7 @@ impl KnownHrp {
         use Network::*;
 
         match network {
-            Bitcoin => Self::Mainnet,
+            Bitcoin | Mobick | LaptopMining => Self::Mainnet,
             Testnet | Testnet4 | Signet => Self::Testnets,
             Regtest => Self::Regtest,
         }

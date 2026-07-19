@@ -257,6 +257,8 @@ impl From<Network> for Magic {
             Network::Testnet4 => Magic::TESTNET4,
             Network::Signet => Magic::SIGNET,
             Network::Regtest => Magic::REGTEST,
+            // Mobick/LaptopMining use Electrum only; no P2P. Copy Bitcoin magic as placeholder.
+            Network::Mobick | Network::LaptopMining => Magic::BITCOIN,
         }
     }
 }

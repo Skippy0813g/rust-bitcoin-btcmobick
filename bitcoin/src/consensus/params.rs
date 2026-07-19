@@ -184,6 +184,44 @@ impl Params {
         no_pow_retargeting: true,
     };
 
+    /// The BitMobick mainnet parameters.
+    /// Address format identical to BTC; only genesis_hash differs.
+    #[allow(deprecated)]
+    pub const MOBICK: Params = Params {
+        network: Network::Mobick,
+        bip16_time: 1333238400,
+        bip34_height: 1,
+        bip65_height: 1,
+        bip66_height: 1,
+        rule_change_activation_threshold: 1916,
+        miner_confirmation_window: 2016,
+        pow_limit: Target::MAX_ATTAINABLE_MAINNET,
+        max_attainable_target: Target::MAX_ATTAINABLE_MAINNET,
+        pow_target_spacing: 10 * 60,
+        pow_target_timespan: 14 * 24 * 60 * 60,
+        allow_min_difficulty_blocks: false,
+        no_pow_retargeting: false,
+    };
+
+    /// The LaptopMining mainnet parameters.
+    /// Address format identical to BTC; only genesis_hash differs.
+    #[allow(deprecated)]
+    pub const LAPTOPMINING: Params = Params {
+        network: Network::LaptopMining,
+        bip16_time: 1333238400,
+        bip34_height: 1,
+        bip65_height: 1,
+        bip66_height: 1,
+        rule_change_activation_threshold: 1916,
+        miner_confirmation_window: 2016,
+        pow_limit: Target::MAX_ATTAINABLE_MAINNET,
+        max_attainable_target: Target::MAX_ATTAINABLE_MAINNET,
+        pow_target_spacing: 10 * 60,
+        pow_target_timespan: 14 * 24 * 60 * 60,
+        allow_min_difficulty_blocks: false,
+        no_pow_retargeting: false,
+    };
+
     /// Creates parameters set for the given network.
     pub const fn new(network: Network) -> Self {
         match network {
@@ -192,6 +230,8 @@ impl Params {
             Network::Testnet4 => Params::TESTNET4,
             Network::Signet => Params::SIGNET,
             Network::Regtest => Params::REGTEST,
+            Network::Mobick => Params::MOBICK,
+            Network::LaptopMining => Params::LAPTOPMINING,
         }
     }
 
